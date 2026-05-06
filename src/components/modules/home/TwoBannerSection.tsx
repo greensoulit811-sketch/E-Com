@@ -46,7 +46,7 @@ export default function TwoBannerSection() {
     fetchComboPacks();
   }, []);
 
-  const scroll = (ref: React.RefObject<HTMLDivElement>, direction: "left" | "right") => {
+  const scroll = (ref: React.RefObject<HTMLDivElement | null>, direction: "left" | "right") => {
     if (ref.current) {
       const scrollAmount = 300;
       ref.current.scrollBy({
@@ -56,7 +56,7 @@ export default function TwoBannerSection() {
     }
   };
 
-  const ComboCard = ({ title, bannerColor, scrollRef, productList }: { title: string; bannerColor: string; scrollRef: React.RefObject<HTMLDivElement>; productList: any[] }) => (
+  const ComboCard = ({ title, bannerColor, scrollRef, productList }: { title: string; bannerColor: string; scrollRef: React.RefObject<HTMLDivElement | null>; productList: any[] }) => (
     <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm flex flex-col h-full">
       {/* Banner Header */}
       <div className={`relative h-48 ${bannerColor} p-8 flex items-start justify-between overflow-hidden`}>

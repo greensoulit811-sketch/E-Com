@@ -280,7 +280,7 @@ export default function ProductsPage() {
               onClick={() => {
                 setEditingId(null);
                 setFormData({
-                  title: "", price: "", old_price: "", image: "", sold_count: "", rating: "5", category_id: "", brand_id: "", is_best_selling: false, is_top_rated: false, combo_pack_type: ""
+                  title: "", price: "", old_price: "", image: "", sold_count: "", rating: "5", category_id: "", brand_id: "", product_type_id: "", is_best_selling: false, is_top_rated: false, combo_pack_type: ""
                 });
                 setImagePreview(null);
               }}
