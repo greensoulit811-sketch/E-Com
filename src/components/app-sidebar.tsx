@@ -15,7 +15,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { LayoutDashboardIcon, ListIcon, ChartBarIcon, FolderIcon, UsersIcon, CameraIcon, FileTextIcon, Settings2Icon, CircleHelpIcon, SearchIcon, DatabaseIcon, FileChartColumnIcon, FileIcon, CommandIcon } from "lucide-react"
+import { LayoutDashboardIcon, ListIcon, ChartBarIcon, FolderIcon, UsersIcon, CameraIcon, FileTextIcon, Settings2Icon, CircleHelpIcon, SearchIcon, DatabaseIcon, FileChartColumnIcon, FileIcon, CommandIcon, Award, FolderTree, ShoppingCart } from "lucide-react"
 
 const data = {
   user: {
@@ -41,26 +41,18 @@ const data = {
       ),
     },
     {
+      title: "Collections",
+      url: "/dashboard/collections",
+      icon: (
+        <FolderTree
+        />
+      ),
+    },
+    {
       title: "Orders",
       url: "/dashboard/orders",
       icon: (
-        <ChartBarIcon
-        />
-      ),
-    },
-    {
-      title: "Users",
-      url: "#",
-      icon: (
-        <FolderIcon
-        />
-      ),
-    },
-    {
-      title: "Categories",
-      url: "#",
-      icon: (
-        <UsersIcon
+        <ShoppingCart
         />
       ),
     },

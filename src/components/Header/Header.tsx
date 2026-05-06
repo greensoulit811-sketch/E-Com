@@ -2,11 +2,13 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Search } from "lucide-react";
+import { Search, ShoppingBag } from "lucide-react";
+import { useCart } from "@/context/CartContext";
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { totalItems } = useCart();
 
   const navLinks = [
     { name: "Home", path: "/" },
@@ -86,6 +88,16 @@ export default function Header() {
           <button className={`transition-colors ${isScrolled ? "text-gray-600" : "text-white/80"}`}>
             <Search size={20} />
           </button>
+          
+          <Link href="/cart" className="relative group">
+            <ShoppingBag size={22} className={`transition-colors ${isScrolled ? "text-gray-600 hover:text-indigo-600" : "text-white/80 hover:text-white"}`} />
+            {totalItems > 0 && (
+              <span className="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full animate-in zoom-in duration-300">
+                {totalItems}
+              </span>
+            )}
+          </Link>
+
           <button
             className={`px-8 py-2.5 rounded-full font-semibold transition-all duration-300 ${
               isScrolled ? "bg-indigo-600 text-white shadow-lg" : "bg-white text-indigo-600 shadow-sm"
@@ -96,7 +108,15 @@ export default function Header() {
         </div>
 
         {/* Mobile Menu Button */}
-        <div className="flex items-center md:hidden">
+        <div className="flex items-center gap-4 md:hidden">
+          <Link href="/cart" className="relative">
+            <ShoppingBag size={22} className={isScrolled ? "text-gray-700" : "text-white"} />
+            {totalItems > 0 && (
+              <span className="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full">
+                {totalItems}
+              </span>
+            )}
+          </Link>
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className={`p-2 transition-colors ${isScrolled ? "text-gray-700" : "text-white"}`}

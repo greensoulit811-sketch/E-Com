@@ -21,7 +21,7 @@ export default function Home() {
         title="Shop Your Perfect Skin Match"
         description="Choose personal care made with thoughtful ingredients for daily comfort and protection Choose personal care made with thoughtful."
         phoneNumber="+880 123 456 789"
-        mainImage="/bb.png"
+        mainImage="/skin-banner.png"
       />
     </div>
   );

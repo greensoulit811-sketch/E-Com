@@ -1,14 +1,50 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import ProductCard from "@/components/productCard/ProductCard";
-import { products } from "../../../../data/products";
+import { supabase } from "@/lib/supabase";
 
-export default function ComboPackSection() {
+export default function TwoBannerSection() {
+  const [products, setProducts] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
   const scrollRef1 = useRef<HTMLDivElement>(null);
   const scrollRef2 = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const fetchComboPacks = async () => {
+      try {
+        setLoading(true);
+        const { data, error } = await supabase
+          .from("products")
+          .select("*")
+          .eq("is_combo_pack", true);
+
+        if (error) throw error;
+
+        if (data) {
+          const mapped = data.map((p: any) => ({
+            id: p.id,
+            title: p.title,
+            image: p.image || "/bb.png",
+            rating: p.rating || 5,
+            sold: `${p.sold_count || 0}`,
+            oldPrice: p.old_price ? `${p.old_price} TK` : "",
+            price: `${p.price} TK`,
+            combo_pack_type: p.combo_pack_type
+          }));
+          setProducts(mapped);
+        }
+      } catch (error) {
+        console.error("Error:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchComboPacks();
+  }, []);
 
   const scroll = (ref: React.RefObject<HTMLDivElement>, direction: "left" | "right") => {
     if (ref.current) {
@@ -20,7 +56,7 @@ export default function ComboPackSection() {
     }
   };
 
-  const ComboCard = ({ title, bannerColor, scrollRef }: { title: string; bannerColor: string; scrollRef: React.RefObject<HTMLDivElement> }) => (
+  const ComboCard = ({ title, bannerColor, scrollRef, productList }: { title: string; bannerColor: string; scrollRef: React.RefObject<HTMLDivElement>; productList: any[] }) => (
     <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm flex flex-col h-full">
       {/* Banner Header */}
       <div className={`relative h-48 ${bannerColor} p-8 flex items-start justify-between overflow-hidden`}>
@@ -51,13 +87,16 @@ export default function ComboPackSection() {
           ref={scrollRef}
           className="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-4"
         >
-          {products.slice(0, 8).map((product) => (
-            <div key={product.id} className="flex-shrink-0 w-[70%] sm:w-[45%] lg:w-[calc((100%-32px)/3)]">
-              <ProductCard product={product} />
-            </div>
-          ))}
+          {productList.length > 0 ? (
+            productList.map((product) => (
+              <div key={product.id} className="flex-shrink-0 w-[70%] sm:w-[45%] lg:w-[calc((100%-16px)/2)]">
+                <ProductCard product={product} />
+              </div>
+            ))
+          ) : (
+            <div className="py-10 text-center w-full text-gray-400 italic">No combo packs found</div>
+          )}
         </div>
-
       </div>
 
       {/* Navigation Arrows */}
@@ -75,9 +114,16 @@ export default function ComboPackSection() {
           <ChevronRight size={18} />
         </button>
       </div>
-
     </div>
   );
+
+  if (loading) {
+    return (
+      <div className="flex justify-center py-20">
+        <Loader2 className="animate-spin text-[#5B7C3B]" size={40} />
+      </div>
+    );
+  }
 
   return (
     <section className="py-16 px-4 container mx-auto">
@@ -90,14 +136,15 @@ export default function ComboPackSection() {
           title="Natural Hygiene Oil" 
           bannerColor="bg-[#F3F4F1]" 
           scrollRef={scrollRef1} 
+          productList={products.filter(p => p.combo_pack_type === "natural")} 
         />
         <ComboCard 
           title="Organic Skin Care" 
           bannerColor="bg-[#E9F0E6]" 
           scrollRef={scrollRef2} 
+          productList={products.filter(p => p.combo_pack_type === "organic")} 
         />
       </div>
     </section>
   );
 }
-

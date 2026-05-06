@@ -1,9 +1,8 @@
-import React from 'react'
-
-export default function page() {
+export default function OrdersPage() {
   return (
-    <div>
-      hello orders pages
+    <div className="p-6">
+      <h1 className="text-2xl font-bold">Orders Management</h1>
+      <p className="text-gray-500">View and manage customer orders here.</p>
     </div>
-  )
+  );
 }

@@ -11,7 +11,7 @@ export const products = [
   {
     id: 2,
     title: "Nivea Soft Moisturizing Cream",
-    image: "/bb.png",
+    image: "/01.png",
     rating: 4.8,
     sold: "5K",
     oldPrice: "2200 TK",
@@ -20,7 +20,7 @@ export const products = [
   {
     id: 3,
     title: "Natural Aloe Vera Gel - Pure & Fresh",
-    image: "/bb.png",
+    image: "/02.png",
     rating: 4.5,
     sold: "1.2K",
     oldPrice: "1200 TK",
@@ -29,7 +29,7 @@ export const products = [
   {
     id: 4,
     title: "Hydrating Hyaluronic Acid Serum",
-    image: "/bb.png",
+    image: "/03.png",
     rating: 4.9,
     sold: "3.5K",
     oldPrice: "3500 TK",
