@@ -33,17 +33,17 @@ export default function ProductCard({ product }: { product: Product }) {
         </Link>
 
         {/* Hover Actions Overlay */}
-        <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-10">
+        <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 px-2 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-10">
           <button 
             onClick={(e) => { e.preventDefault(); e.stopPropagation(); addToCart(product); }}
-            className="flex items-center gap-2 bg-[#5B7C3B] text-white text-[10px] sm:text-xs px-4 py-3 rounded-lg hover:bg-[#4a6530] transition shadow-lg active:scale-95"
+            className="flex-1 flex items-center justify-center gap-1 bg-[#5B7C3B] text-white text-[9px] sm:text-xs px-2 py-2 sm:px-4 sm:py-3 rounded-lg hover:bg-[#4a6530] transition shadow-lg active:scale-95 whitespace-nowrap"
           >
-            <ShoppingCart size={14} />
-            <span>Add to Cart</span>
+            <ShoppingCart size={12} className="sm:size-3.5" />
+            <span className="hidden sm:inline">Add to Cart</span>
+            <span className="sm:hidden">Add</span>
           </button>
-          <button className="flex items-center gap-2 bg-[#5B7C3B] text-white text-[10px] sm:text-xs px-4 py-3 rounded-lg hover:bg-[#4a6530] transition shadow-lg">
-            <Repeat size={14} />
-            <span>Compare</span>
+          <button className="flex items-center justify-center bg-white text-[#5B7C3B] p-2 sm:px-4 sm:py-3 rounded-lg hover:bg-gray-50 transition shadow-lg border border-gray-100">
+            <Repeat size={12} className="sm:size-3.5" />
           </button>
         </div>
 

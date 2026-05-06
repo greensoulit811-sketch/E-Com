@@ -87,7 +87,7 @@ export default function ShopContent() {
   return (
     <section className="container mx-auto px-4 py-8">
       {/* Horizontal Filter Cards Section */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
         
         {/* Price Filter Card */}
         <div className="bg-[#F8F9F7] rounded-xl overflow-hidden border border-gray-100 shadow-sm flex flex-col h-fit">
@@ -260,7 +260,7 @@ export default function ShopContent() {
           </div>
         ) : (
           <div className={viewType === "grid" 
-            ? "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6" 
+            ? "grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-6" 
             : "flex flex-col gap-6"
           }>
             {products.map((product) => (
