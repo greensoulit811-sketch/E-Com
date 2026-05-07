@@ -85,7 +85,7 @@ export default function ShopContent() {
   }, [selectedCategory, selectedBrand, selectedProductType, priceRange]);
 
   return (
-    <section className="container mx-auto px-4 py-2">
+    <section className="container mx-auto px-4 -mt-8 lg:mt-16">
       {/* Horizontal Filter Cards Section */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
         
