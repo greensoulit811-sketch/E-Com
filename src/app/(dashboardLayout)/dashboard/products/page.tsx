@@ -574,7 +574,7 @@ export default function ProductsPage() {
                               src={product.image} 
                               alt={product.title} 
                               fill 
-                              className="object-cover"
+                              className="object-cover rounded-lg"
                               onError={(e) => {
                                 // Fallback if image fails to load
                                 (e.target as any).src = "/bb.png";

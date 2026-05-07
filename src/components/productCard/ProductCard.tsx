@@ -22,12 +22,12 @@ export default function ProductCard({ product }: { product: Product }) {
       {/* Image Container */}
       <div className="relative bg-[#F3F4F6] rounded-md flex items-center justify-center h-40 md:h-75 overflow-hidden">
         <Link href={`/products/${product.id}`} className="w-full h-full relative block">
-          <div className="relative w-full h-full p-6">
+          <div className="relative w-full h-full p-2">
             <Image
               src={product.image && (product.image.startsWith("http") || product.image.startsWith("/")) ? product.image : "/bb.png"}
               alt={product.title}
               fill
-              className="object-contain p-4 group-hover:scale-110 transition-transform duration-500"
+              className="object-contain mix-blend-multiply  group-hover:scale-110 transition-transform duration-500"
             />
           </div>
         </Link>
@@ -48,7 +48,7 @@ export default function ProductCard({ product }: { product: Product }) {
         </div>
 
         {/* Badge (Optional: Rating) */}
-        <div className="absolute top-3 right-3 bg-white/80 backdrop-blur-sm px-2 py-1 rounded-md text-[10px] font-medium text-gray-700 flex items-center gap-1 shadow-sm z-10">
+        <div className="absolute top-3 right-3 bg-white/80 backdrop-blur-sm px-2 py-1 rounded-md text-[12px] font-medium text-gray-700 flex items-center gap-1 shadow-sm z-10">
           <span className="text-yellow-500">★</span>
           {product.rating}
         </div>
@@ -57,19 +57,19 @@ export default function ProductCard({ product }: { product: Product }) {
       {/* Product Details */}
       <Link href={`/products/${product.id}`}>
         <div className="p-3 md:p-4 text-center">
-          <div className="text-[10px] uppercase tracking-wider text-gray-400 font-semibold mb-1">
+          <div className="text-[12px] uppercase tracking-wider text-gray-400 font-semibold mb-1">
             {product.sold} Sold
           </div>
           
-          <h3 className="text-xs md:text-sm font-semibold text-gray-800 truncate mb-2 group-hover:text-[#5B7C3B] transition-colors">
+          <h3 className="text-xs md:text-lg font-semibold text-gray-800 truncate mb-2 group-hover:text-[#5B7C3B] transition-colors">
             {product.title}
           </h3>
 
           <div className="flex flex-row items-center justify-center gap-2 md:gap-3 mt-auto">
-            <span className="text-[10px] md:text-xs text-gray-400 line-through decoration-red-400/50">
+            <span className="text-[10px] md:text-lg text-gray-400 line-through decoration-red-400/50">
               {product.oldPrice}
             </span>
-            <span className="text-sm md:text-base font-bold text-[#5B7C3B]">
+            <span className="text-sm md:text-lg font-bold text-[#5B7C3B]">
               {product.price}
             </span>
           </div>

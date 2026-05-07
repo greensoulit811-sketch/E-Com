@@ -12,7 +12,7 @@ export default function Header() {
 
   const navLinks = [
     { name: "Home", path: "/" },
-    { name: "Products", path: "/shop" },
+    { name: "Shop", path: "/shop" },
     { name: "Contact", path: "#" },
     { name: "About", path: "#" },
   ];
