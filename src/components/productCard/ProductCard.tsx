@@ -61,15 +61,15 @@ export default function ProductCard({ product }: { product: Product }) {
             {product.sold} Sold
           </div>
           
-          <h3 className="text-xs md:text-lg font-semibold text-gray-800 truncate mb-2 group-hover:text-[#5B7C3B] transition-colors">
+          <h3 className="text-[16px] md:text-lg font-semibold text-gray-800 truncate mb-2 group-hover:text-[#5B7C3B] transition-colors">
             {product.title}
           </h3>
 
           <div className="flex flex-row items-center justify-center gap-2 md:gap-3 mt-auto">
-            <span className="text-[10px] md:text-lg text-gray-400 line-through decoration-red-400/50">
+            <span className="text-[16px] md:text-lg text-gray-400 line-through decoration-red-400/50">
               {product.oldPrice}
             </span>
-            <span className="text-sm md:text-lg font-bold text-[#5B7C3B]">
+            <span className="text-[16px] md:text-lg font-bold text-[#5B7C3B]">
               {product.price}
             </span>
           </div>
