@@ -211,7 +211,7 @@ export default function ShopContent() {
         {/* Results Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between bg-white p-4 rounded-xl border border-gray-100 shadow-sm gap-4">
           <div className="text-gray-600 font-medium text-sm">
-            Home / <span className="text-gray-900 font-bold">Shop Page</span> — <span className="text-[#5B7C3B] font-bold">{products.length} Products</span>
+            <a href="/">Home</a> / <span className="text-gray-900 font-bold">Shop Page</span> — <span className="text-[#5B7C3B] font-bold">{products.length} Products</span>
           </div>
 
           <div className="flex items-center gap-4">
